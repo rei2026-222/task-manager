@@ -1,18 +1,18 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
-
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
+});
+
+// 認証が必要なルート
+Route::middleware('auth')->group(function () {
+    // カテゴリーのCRUDルート
+    Route::resource('categories', CategoryController::class);
+
+    // タスクのCRUDルート（仮ルートから置き換え）
+    Route::resource('tasks', TaskController::class);
 });
