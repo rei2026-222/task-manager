@@ -27,6 +27,17 @@ class Task extends Model
      * このタスクを所有するユーザーを取得
      */
     public function user(): BelongsTo
+=======
+    protected $fillable = [
+        'title',
+        'description',
+        'is_completed',
+        'user_id',     // ユーザーID
+        'category_id', // カテゴリーID
+    ];
+
+    // 追加：Taskは1人のUserに属する
+    public function user(
     {
         return $this->belongsTo(User::class);
     }
@@ -49,5 +60,11 @@ class Task extends Model
             2 => '中',
             default => '高',
         };
+    }
+}
+    // 追加：Taskは1つのCategoryに属する
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
     }
 }

@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+
 use App\Models\Category;
+ 
 use Illuminate\Http\Request;
 
 class CategoryController extends Controller
-{
+
     public function index()
     {
         $categories = Category::withCount('tasks')->orderBy('id', 'desc')->get();
@@ -52,3 +54,7 @@ class CategoryController extends Controller
         return redirect()->route('categories.index')->with('success', 'カテゴリーを削除しました。');
     }
 }
+
+    //
+}
+

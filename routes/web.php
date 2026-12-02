@@ -16,3 +16,11 @@ Route::middleware('auth')->group(function () {
     // タスクのCRUDルート（仮ルートから置き換え）
     Route::resource('tasks', TaskController::class);
 });
+
+use App\Http\Controllers\TaskController;
+
+
+// ログインしているユーザーだけがアクセスできるようにする
+Route::middleware(['auth'])->group(function () {
+    Route::resource('tasks', TaskController::class);
+});

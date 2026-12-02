@@ -6,11 +6,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens;
+use App\Models\Task; // Taskモデルのインポート
 
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasFactory, Notifiable;
 
     /**
      * 複数代入可能な属性
@@ -35,9 +35,12 @@ class User extends Authenticatable
 
     /**
      * キャストする属性
+     * Get the attributes that should be cast.
+
      *
-     * @var array<string, string>
+     * @return array<string, string>
      */
+
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
@@ -52,3 +55,20 @@ class User extends Authenticatable
     }
 }
 
+=======
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+        ];
+    }
+
+    /**
+     * ユーザーは多くのタスクを持つ (1対多のリレーション)
+     */
+    public function tasks()
+    {
+        return $this->hasMany(Task::class);
+    }
+}
