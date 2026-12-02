@@ -17,6 +17,9 @@ use Laravel\Fortify\Fortify;
 class FortifyServiceProvider extends ServiceProvider
 {
     /**
+
+Register any application services.
+=======
      * Register any application services.
      */
     public function register(): void
@@ -25,10 +28,24 @@ class FortifyServiceProvider extends ServiceProvider
     }
 
     /**
+Bootstrap any application services.
+     */
+    public function boot(): void
+    {
+        Fortify::loginView(function () {
+            return view('auth.login');
+        });
+
+        Fortify::registerView(function () {
+            return view('auth.register');
+        });
+
+
      * Bootstrap any application services.
      */
     public function boot(): void
     {
+
         Fortify::createUsersUsing(CreateNewUser::class);
         Fortify::updateUserProfileInformationUsing(UpdateUserProfileInformation::class);
         Fortify::updateUserPasswordsUsing(UpdateUserPassword::class);
@@ -45,4 +62,6 @@ class FortifyServiceProvider extends ServiceProvider
             return Limit::perMinute(5)->by($request->session()->get('login.id'));
         });
     }
+}
+
 }

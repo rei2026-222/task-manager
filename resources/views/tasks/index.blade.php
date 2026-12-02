@@ -48,6 +48,25 @@
                                 </span>
                             @endif
                         </div>
+                    </div>
+                    <a href="{{ route('tasks.edit', $task) }}" class="bg-gray-500 hover:bg-gray-600 text-white px-3 py-1 rounded text-sm">
+                        編集
+                    </a>
+                    <form action="{{ route('tasks.destroy', $task) }}" method="POST" onsubmit="return confirm('このタスクを削除しますか？');">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm">
+                           削除
+                        </button>
+                    </form>
+                </div>
+                </div
+            </div>
+        @empty
+            <p class="text-center text-gray-500 py-8">
+                タスクがありません。「新規登録」ボタンからタスクを追加してください。
+            </p>
+        @endforelse
 
                         <!-- 削除ボタン -->
                         <form action="{{ route('tasks.destroy', $task) }}" method="POST">
@@ -59,6 +78,7 @@
                 @endforeach
             </ul>
         </div>
+
     </div>
 
 </body>
