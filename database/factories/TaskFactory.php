@@ -3,7 +3,10 @@
 namespace Database\Factories;
 
 use App\Models\Category;
+
+
 use App\Models\Task;
+>>>>>>> origin/main
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -12,6 +15,17 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class TaskFactory extends Factory
 {
+    public function definition(): array
+    {
+        return [
+            'user_id' => User::factory(),
+            'category_id' => Category::factory(),
+            'title' => fake()->sentence(3),
+            'description' => fake()->optional()->paragraph(),
+            'priority' => fake()->numberBetween(1, 3),
+        ];
+    }
+}
     /**
      * Define the model's default state.
      *
@@ -48,3 +62,4 @@ class TaskFactory extends Factory
         ]);
     }
 }
+>>>>>>> origin/main
