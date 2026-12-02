@@ -46,9 +46,22 @@ class CategoryController extends Controller
     }
 
     public function destroy(Category $category)
-    {
-        $category->delete();
-
-        return redirect()->route('categories.index')->with('success', 'カテゴリーを削除しました。');
+   {
+    if ($category->tasks()->exists()) {
+        return redirect()
+            ->route('categories.index')
+            ->with('error', 'タスクが紐づいているカテゴリーは削除できません。');
     }
-}
+
+    $category->delete();
+
+    return redirect()
+        ->route('categories.index')
+        ->with('success', 'カテゴリーを削除しました。');
+    }
+    public function show(Category $category)
+    {
+    return view('categories.show', compact('category'));
+    }
+    
+    }
